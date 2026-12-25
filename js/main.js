@@ -440,36 +440,121 @@
   })();
 
   /* ------------------------------------------------------------------------
-     Hero background video — respect data saver / reduced motion, pause offscreen
+     Hero scene — diagonal ember streaks (canvas) + pointer parallax
      ------------------------------------------------------------------------ */
-  (function initHeroVideo() {
-    var video = $('#heroVideo');
-    if (!video) return;
+  (function initHeroScene() {
+    var hero = document.querySelector('.hero');
+    var canvas = $('#heroCanvas');
+    if (!hero) return;
 
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (reduceMotion || saveData) {
-      video.pause();
-      $$('source', video).forEach(function (s) { s.parentNode.removeChild(s); });
-      video.load();
-      video.style.display = 'none';
-      return;
+    // Pointer parallax (desktop / fine pointers only)
+    if (!reduceMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+      var apply = function () {
+        cx += (tx - cx) * 0.16;
+        cy += (ty - cy) * 0.16;
+        hero.style.setProperty('--hx', cx.toFixed(3));
+        hero.style.setProperty('--hy', cy.toFixed(3));
+        if (Math.abs(cx - tx) > 0.004 || Math.abs(cy - ty) > 0.004) {
+          window.requestAnimationFrame(apply);
+        } else {
+          running = false;
+        }
+      };
+      var kick = function () { if (!running) { running = true; window.requestAnimationFrame(apply); } };
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+        ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+        kick();
+      });
+      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
     }
 
-    video.muted = true;
-    var tryPlay = function () {
-      var p = video.play();
-      if (p && typeof p.catch === 'function') p.catch(function () { /* autoplay blocked — poster remains */ });
-    };
-    tryPlay();
+    if (!canvas || reduceMotion || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
+    var W = 0, H = 0, dpr = 1, streaks = [], raf = null;
+    var colors = ['0,240,255', '255,47,109', '255,255,255', '255,96,136'];
+    var ANGLE = 0.46; // ~26 degree diagonal, matches the background speed-lines
+    var ux = -Math.cos(ANGLE), uy = Math.sin(ANGLE);
+
+    function makeStreak(anywhere) {
+      var s = {
+        x: Math.random() * (W + 400) - 100,
+        y: anywhere ? Math.random() * (H + 200) - 100 : -40 - Math.random() * 160,
+        len: 26 + Math.random() * 110,
+        sp: 0.45 + Math.random() * 1.6,
+        w: 0.8 + Math.random() * 1.5,
+        a: 0.1 + Math.random() * 0.3,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        ph: Math.random() * Math.PI * 2
+      };
+      if (!anywhere) s.x = W * (0.3 + Math.random() * 0.9) + Math.random() * 160;
+      return s;
+    }
+
+    function resize() {
+      W = Math.max(1, hero.clientWidth);
+      H = Math.max(1, hero.clientHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(34, Math.max(14, Math.round(W / 46)));
+      streaks = [];
+      for (var i = 0; i < count; i++) streaks.push(makeStreak(true));
+    }
+
+    function draw(ts) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      for (var i = 0; i < streaks.length; i++) {
+        var s = streaks[i];
+        s.x += ux * s.sp;
+        s.y += uy * s.sp;
+        if (s.x < -180 || s.y > H + 180) {
+          var fresh = makeStreak(false);
+          s.x = fresh.x; s.y = fresh.y; s.len = fresh.len; s.sp = fresh.sp;
+          s.w = fresh.w; s.a = fresh.a; s.c = fresh.c; s.ph = fresh.ph;
+        }
+        var tailX = s.x - ux * s.len;
+        var tailY = s.y - uy * s.len;
+        var al = s.a * (0.72 + 0.28 * Math.sin((ts || 0) * 0.0012 + s.ph));
+        var g = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+        g.addColorStop(0, 'rgba(' + s.c + ',' + al.toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + s.c + ',0)');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = s.w;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      raf = window.requestAnimationFrame(draw);
+    }
+
+    function start() { if (raf === null) raf = window.requestAnimationFrame(draw); }
+    function stop() { if (raf !== null) { window.cancelAnimationFrame(raf); raf = null; } }
+
+    resize();
+    start();
+    window.addEventListener('resize', debounce(function () { resize(); }, 150));
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) tryPlay();
-          else video.pause();
+          if (entry.isIntersecting) { if (!document.hidden) start(); }
+          else stop();
         });
-      }, { threshold: 0.05 });
-      io.observe(video);
+      }, { threshold: 0.02 });
+      io.observe(hero);
     }
   })();
 

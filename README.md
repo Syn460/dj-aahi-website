@@ -63,16 +63,14 @@ dj-aahi-website/
 └── assets/
     ├── brand/              # Logo variants (webp), favicons
     ├── fonts/              # Self-hosted woff2 (latin subset)
-    ├── img/                # Hero/about/contact portraits, OG cover, video poster
-    │   ├── gallery/        # 15 optimized photo frames
-    │   └── flyers/         # 24 optimized event flyer posters
-    └── video/
-        └── hero-loop.mp4   # ~1.3 MB muted hero background loop (watermark removed)
+    └── img/                # Hero cutout, about/contact portraits, OG cover, press clip
+        ├── gallery/        # 15 optimized photo frames
+        └── flyers/         # 24 optimized event flyer posters
 ```
 
 ## Sections
 
-1. **Hero** — glitch `DJ AAHI` title, portrait card, logo-ring video loop, HUD badges.
+1. **Hero** — Valorant × cyberpunk "agent dossier": cutout portrait on an angular crimson backplate with rotating radar rings, field-intel bars (32+ hrs, 65+ venues, 15 cities), speed-line SVG background art, diagonal ember-streak canvas, subtle pointer parallax, glitch `DJ AAHI` title and organizer-focused proof strip.
 2. **Stats** — 32+ hours non-stop, 65+ venues, 15 cities, 4 genres (animated counters).
 3. **Identity** — bio, quick facts, studio portraits.
 4. **Sound** — Bollywood Bootleg, Bigroom, Electro House, Deep House cards.
@@ -100,8 +98,8 @@ dj-aahi-website/
 
 - **Booking form** is fully static — it opens the visitor's default mail client with the enquiry pre-filled (`mailto:`). No data is sent to a server. To collect submissions server-side, connect a form backend (e.g. Formspree, Getform, Basin) and post to its endpoint instead.
 - **Fonts**: Chakra Petch, Rajdhani, Share Tech Mono, Unbounded — all SIL Open Font License, self-hosted in `assets/fonts/`.
-- **Accessibility**: semantic landmarks, keyboard-operable lightbox (with focus return and Esc/arrow keys), skip link, visible focus styles, alt text, and `prefers-reduced-motion` support (video/particles/animations disabled, poster shown instead).
-- **Performance**: images are compressed WebP with width/height attributes and lazy loading below the fold; the hero video is ~1.3 MB and does not download under reduced-motion or data-saver settings.
+- **Accessibility**: semantic landmarks, keyboard-operable lightbox (with focus return and Esc/arrow keys), skip link, visible focus styles, alt text, and `prefers-reduced-motion` support (hero canvas streaks, background particles, parallax and animations disabled).
+- **Performance**: images are compressed WebP with width/height attributes and lazy loading below the fold. The hero uses a single ~110 KB transparent WebP cutout, inline SVG art and a lightweight canvas — no video download.
 - **Source material**: original high-resolution photos, videos, logos and the DJ AAHI profile PDF remain in the parent folder and are intentionally **not** included in this site folder (GitHub rejects files over 100 MB and the raw videos are 200–340 MB each).
 
 © DJ AAHI. All rights reserved.

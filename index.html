@@ -120,79 +120,193 @@
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" aria-label="DJ AAHI — introduction">
       <div class="hero__bg" aria-hidden="true">
-        <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/video-poster.jpg" tabindex="-1">
-          <source src="assets/video/hero-loop.mp4" type="video/mp4">
-        </video>
+        <div class="hero__art" id="heroArt">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="heroWedge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d0717"/>
+                <stop offset=".55" stop-color="#1b040e"/>
+                <stop offset="1" stop-color="#07050d"/>
+              </linearGradient>
+              <linearGradient id="heroRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff3d5e"/>
+                <stop offset=".45" stop-color="#cf153f"/>
+                <stop offset="1" stop-color="#55081f"/>
+              </linearGradient>
+              <linearGradient id="heroBeam" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff2f6d" stop-opacity=".55"/>
+                <stop offset=".5" stop-color="#ff2f6d" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#ff2f6d" stop-opacity="0"/>
+              </linearGradient>
+              <pattern id="heroDots" width="13" height="13" patternUnits="userSpaceOnUse">
+                <circle cx="2.2" cy="2.2" r="1.6" fill="#ff2f6d"/>
+              </pattern>
+              <pattern id="heroDotsCyan" width="13" height="13" patternUnits="userSpaceOnUse">
+                <circle cx="2.2" cy="2.2" r="1.5" fill="#00f0ff"/>
+              </pattern>
+              <pattern id="heroStripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+                <rect width="14" height="4" fill="#06050d"/>
+              </pattern>
+            </defs>
+
+            <!-- big wedges -->
+            <polygon points="905,-40 1480,-40 1480,940 615,940" fill="url(#heroWedge)"/>
+            <polygon points="1080,-40 1480,-40 1480,380 890,940 560,940" fill="url(#heroBeam)"/>
+            <polygon points="1168,-40 1480,-40 1480,760 1010,760" fill="url(#heroRed)" opacity=".26"/>
+            <polygon points="705,940 830,676 966,676 846,940" fill="url(#heroRed)" opacity=".82"/>
+            <polygon points="705,940 830,676 966,676 846,940" fill="url(#heroStripes)" opacity=".38"/>
+            <polygon points="1288,-40 1480,-40 1480,520 1128,760" fill="url(#heroStripes)" opacity=".2"/>
+
+            <!-- cyan vector outlines -->
+            <polygon points="1208,36 1420,-8 1054,900 854,900" fill="none" stroke="#00f0ff" stroke-opacity=".42" stroke-width="1.5"/>
+            <polygon points="1276,92 1388,62 1084,862 976,862" fill="none" stroke="#00f0ff" stroke-opacity=".16" stroke-width="1"/>
+            <polyline points="684,36 760,36 760,66" fill="none" stroke="#00f0ff" stroke-opacity=".5" stroke-width="2"/>
+            <polyline points="1396,830 1396,866 1340,866" fill="none" stroke="#ff2f6d" stroke-opacity=".7" stroke-width="2"/>
+
+            <!-- long diagonals -->
+            <line x1="520" y1="-20" x2="1000" y2="920" stroke="#00f0ff" stroke-opacity=".2" stroke-width="1.4"/>
+            <line x1="560" y1="-20" x2="1040" y2="920" stroke="#00f0ff" stroke-opacity=".08" stroke-width="1"/>
+            <line x1="1100" y1="-20" x2="600" y2="920" stroke="#ff2f6d" stroke-opacity=".16" stroke-width="1.2"/>
+
+            <!-- radar arcs around the agent -->
+            <g fill="none" stroke="#00f0ff">
+              <circle cx="1072" cy="322" r="250" stroke-opacity=".15" stroke-dasharray="3 9"/>
+              <circle cx="1072" cy="322" r="332" stroke-opacity=".1" stroke-dasharray="96 26 6 26"/>
+              <circle cx="1072" cy="322" r="418" stroke-opacity=".07" stroke-dasharray="2 12"/>
+              <line x1="1072" y1="0" x2="1072" y2="820" stroke-opacity=".07" stroke-dasharray="2 9"/>
+              <line x1="640" y1="322" x2="1440" y2="322" stroke-opacity=".07" stroke-dasharray="2 9"/>
+            </g>
+
+            <!-- speed-line cluster, top right -->
+            <g transform="rotate(-24 1180 110)" fill="none">
+              <line x1="1010" y1="66" x2="1430" y2="66" stroke="#ff2f6d" stroke-width="2" stroke-opacity=".6"/>
+              <line x1="1090" y1="80" x2="1430" y2="80" stroke="#ff2f6d" stroke-width="6" stroke-opacity=".5"/>
+              <line x1="990" y1="95" x2="1430" y2="95" stroke="#00f0ff" stroke-width="1.5" stroke-opacity=".55"/>
+              <line x1="1130" y1="110" x2="1430" y2="110" stroke="#ff2f6d" stroke-width="3" stroke-opacity=".45"/>
+              <line x1="1050" y1="124" x2="1430" y2="124" stroke="#f4f0ff" stroke-width="1.5" stroke-opacity=".35"/>
+              <line x1="1170" y1="138" x2="1390" y2="138" stroke="#00f0ff" stroke-width="4" stroke-opacity=".35"/>
+              <line x1="1100" y1="152" x2="1320" y2="152" stroke="#ff2f6d" stroke-width="2" stroke-opacity=".35"/>
+            </g>
+
+            <!-- halftone corners -->
+            <polygon points="0,776 252,900 0,900" fill="url(#heroDots)" opacity=".5"/>
+            <polygon points="0,0 176,0 0,118" fill="url(#heroDotsCyan)" opacity=".28"/>
+            <polygon points="1196,812 1440,690 1440,900 1196,900" fill="url(#heroDots)" opacity=".22"/>
+
+            <!-- tactical marks + label -->
+            <g stroke="#00f0ff" stroke-opacity=".5" stroke-width="1.5" fill="none">
+              <path d="M44 520h16M52 512v16"/>
+              <path d="M690 846h12M696 840v12"/>
+              <path d="M1344 812h12M1350 806v12"/>
+            </g>
+            <g fill="#8fe9f2" fill-opacity=".5" font-family="'Share Tech Mono', monospace" font-size="11" letter-spacing="2.6">
+              <text x="290" y="838">SECTOR_01 // KOLKATA, IN</text>
+            </g>
+
+            <!-- ghost vertical title -->
+            <text x="1404" y="250" transform="rotate(90 1404 250)" font-family="Unbounded, 'Chakra Petch', sans-serif" font-weight="800" font-size="88" letter-spacing="10" fill="none" stroke="#f4f0ff" stroke-opacity=".17" stroke-width="1.5">DUELIST</text>
+          </svg>
+        </div>
+        <canvas class="hero__canvas" id="heroCanvas"></canvas>
         <div class="hero__grid"></div>
         <div class="hero__glow hero__glow--a"></div>
         <div class="hero__glow hero__glow--b"></div>
+        <div class="hero__vignette"></div>
       </div>
 
       <div class="hero__inner container">
         <div class="hero__content">
           <div class="hero__hud" data-reveal>
-            <span class="chip"><i></i> SYSTEM ONLINE // OPEN FORMAT</span>
-            <span class="mono">22.5726° N // 88.3639° E</span>
+            <span class="chip chip--agent"><i></i> AGENT FILE // 01 — DUELIST</span>
+            <span class="mono">KOLKATA, IN // 22.5726° N 88.3639° E</span>
           </div>
 
-          <p class="hero__kicker" data-reveal style="--reveal-delay:60ms">KOLKATA-BASED DJ // BOLLYWOOD BOOTLEG × BIGROOM × HOUSE</p>
+          <p class="hero__kicker" data-reveal style="--reveal-delay:60ms">OPEN-FORMAT DJ // BUILT FOR CROWD CONTROL</p>
 
           <h1 class="hero__title" data-reveal style="--reveal-delay:120ms">
             <span class="hero__title-dj">DJ</span>
             <span class="hero__title-name glitch" data-text="AAHI">AAHI</span>
           </h1>
 
-          <p class="hero__lead" data-reveal style="--reveal-delay:180ms">Bollywood bootlegs. Bigroom drops. Deep house after-hours. Aahi reads the room and rewires it — one drop at a time.</p>
+          <p class="hero__lead" data-reveal style="--reveal-delay:180ms">Bollywood bootlegs. Bigroom drops. Deep-house after-hours. Aahi reads the room, raises the stakes and keeps the floor locked in — set after set.</p>
 
-          <div class="hero__tags" data-reveal style="--reveal-delay:240ms">
+          <ul class="hero__proof" data-reveal style="--reveal-delay:220ms" aria-label="Headline credentials">
+            <li><b>32<em>+</em></b><span>HRS · WORLD<br>RECORD SET</span></li>
+            <li><b>1,600<em>+</em></b><span>DANCERS ·<br>ONE STAGE</span></li>
+            <li><b>65<em>+</em></b><span>VENUES<br>PLAYED</span></li>
+          </ul>
+
+          <div class="hero__actions" data-reveal style="--reveal-delay:260ms">
+            <a href="#book" class="btn btn--primary">BOOK THE SET <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#sound" class="btn btn--ghost">EXPLORE THE SOUND</a>
+          </div>
+
+          <div class="hero__tags" data-reveal style="--reveal-delay:300ms">
+            <span class="hero__tags-label">LOADOUT //</span>
             <span>#BOLLYWOOD_BOOTLEG</span>
             <span>#BIGROOM</span>
             <span>#ELECTRO_HOUSE</span>
             <span>#DEEP_HOUSE</span>
           </div>
-
-          <div class="hero__actions" data-reveal style="--reveal-delay:300ms">
-            <a href="#book" class="btn btn--primary">BOOK THE SET <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="#sound" class="btn btn--ghost">EXPLORE THE SOUND</a>
-          </div>
         </div>
 
-        <div class="hero__visual" data-reveal style="--reveal-delay:220ms">
-          <div class="hero-card">
-            <div class="hero-card__frame">
-              <img src="assets/img/hero-aahi.webp" alt="DJ Aahi in black lace gloves and sunglasses against a red backdrop" width="900" height="1320" fetchpriority="high">
-              <div class="hero-card__shade"></div>
-              <div class="hero-card__scan"></div>
-              <div class="hero-card__hud">
-                <span>ID // AAHI_NASKAR</span>
+        <div class="hero__visual" data-reveal style="--reveal-delay:200ms">
+          <div class="agent" id="heroAgent">
+            <div class="agent__stage">
+              <div class="agent__halo"></div>
+              <div class="agent__backplate"></div>
+              <svg class="agent__rings" viewBox="0 0 430 614" aria-hidden="true" focusable="false">
+                <g class="agent__ring agent__ring--a">
+                  <circle cx="226" cy="196" r="146" fill="none" stroke="rgba(0,240,255,.46)" stroke-width="1.2" stroke-dasharray="3 9"/>
+                  <circle cx="226" cy="196" r="160" fill="none" stroke="rgba(0,240,255,.15)" stroke-width="1"/>
+                  <path d="M226 26v24M226 342v24M56 196h24M372 196h24" fill="none" stroke="rgba(0,240,255,.65)" stroke-width="1.5"/>
+                </g>
+                <g class="agent__ring agent__ring--b">
+                  <circle cx="226" cy="196" r="188" fill="none" stroke="rgba(255,47,109,.45)" stroke-width="1.4" stroke-dasharray="88 26 8 26"/>
+                  <circle cx="226" cy="196" r="112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                </g>
+              </svg>
+              <span class="agent__num" aria-hidden="true">01</span>
+              <img class="agent__cutout" src="assets/img/hero-aahi-cutout.webp" alt="DJ Aahi wearing sunglasses and black lace gloves, posed like a game agent" width="786" height="1400" fetchpriority="high">
+              <div class="agent__fade" aria-hidden="true"></div>
+            </div>
+
+            <div class="agent__intel mono" aria-label="Field intel">
+              <span class="agent__intel-head">// FIELD INTEL</span>
+              <div class="intel-row"><span>STAMINA</span><span class="intel-bar" style="--v:94%;--c:var(--pink)"><i></i></span><b>32+ HRS</b></div>
+              <div class="intel-row"><span>VENUES</span><span class="intel-bar" style="--v:86%;--c:var(--cyan)"><i></i></span><b>65+</b></div>
+              <div class="intel-row"><span>CITIES</span><span class="intel-bar" style="--v:70%;--c:var(--gold)"><i></i></span><b>15</b></div>
+            </div>
+
+            <div class="agent__bar">
+              <div class="agent__bar-name">
+                <span class="mono">AGENT_01 // DUELIST</span>
+                <strong>AAHI</strong>
+              </div>
+              <div class="agent__bar-meta mono">
+                <span>OPEN FORMAT</span>
                 <span>KOLKATA • IN</span>
               </div>
             </div>
-          </div>
 
-          <div class="hero__badge hero__badge--record" aria-label="32 plus hours world record set">
-            <b>32+</b>
-            <span>HRS WORLD<br>RECORD SET</span>
-          </div>
+            <div class="agent__badge mono" aria-hidden="true"><i></i> BPM <b>128</b></div>
 
-          <div class="hero__badge hero__badge--bpm mono" aria-hidden="true">
-            <i></i> BPM <b>128</b>
-          </div>
-
-          <div class="hero__sticker" aria-hidden="true">
-            <svg class="hero__sticker-ring" viewBox="0 0 120 120">
-              <defs>
-                <path id="stickerCircle" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/>
-              </defs>
-              <text><textPath href="#stickerCircle" startOffset="0">DJ AAHI • KOLKATA • OPEN FORMAT • </textPath></text>
-            </svg>
-            <img src="assets/brand/icon-192.png" alt="" width="192" height="192">
+            <div class="agent__sticker" aria-hidden="true">
+              <svg class="hero__sticker-ring" viewBox="0 0 120 120">
+                <defs>
+                  <path id="stickerCircle" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/>
+                </defs>
+                <text><textPath href="#stickerCircle" startOffset="0">DJ AAHI • KOLKATA • OPEN FORMAT • </textPath></text>
+              </svg>
+              <img src="assets/brand/icon-192.png" alt="" width="192" height="192">
+            </div>
           </div>
         </div>
       </div>
 
       <div class="hero__footer container">
         <a href="#about" class="hero__scroll mono">SCROLL TO DECRYPT <span aria-hidden="true"></span></a>
+        <span class="hero__footer-mid mono" aria-hidden="true">SIGNAL // LOCKED</span>
         <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
     </section>
