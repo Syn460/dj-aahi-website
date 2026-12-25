@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Signal Lost | DJ AAHI</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06050d">
+  <link rel="icon" href="https://syn460.github.io/dj-aahi-website/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="https://syn460.github.io/dj-aahi-website/css/style.css">
+  <style>
+    .err {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 22px;
+      background:
+        radial-gradient(ellipse 46% 48% at 82% 18%, rgba(255, 47, 109, 0.22), transparent 66%),
+        radial-gradient(ellipse 42% 42% at 12% 88%, rgba(0, 240, 255, 0.16), transparent 66%);
+    }
+    .err__logo { width: clamp(160px, 24vw, 230px); height: auto; margin-bottom: 26px; }
+    .err .section__index { justify-content: center; }
+    .err .section__index::before { display: none; }
+    .err__code {
+      position: relative;
+      display: inline-block;
+      margin: 14px 0 10px;
+      font-family: var(--font-hero);
+      font-weight: 800;
+      font-size: clamp(5.4rem, 20vw, 12rem);
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-shadow: 0 0 46px rgba(255, 47, 109, 0.35);
+    }
+    .err__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.3rem, 3.2vw, 2rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .err__text { max-width: 34em; margin-top: 12px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.14rem); }
+    .err__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .err__hud {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      color: var(--dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="fx-scanlines" aria-hidden="true"></div>
+  <div class="fx-noise" aria-hidden="true"></div>
+  <main class="err">
+    <img class="err__logo" src="https://syn460.github.io/dj-aahi-website/assets/brand/logo-white.webp" alt="DJ AAHI" width="1200" height="568">
+    <span class="section__index mono">// ERROR 404 — SIGNAL LOST</span>
+    <h1 class="err__code glitch" data-text="404">404</h1>
+    <p class="err__title">This track does not exist</p>
+    <p class="err__text">The page you were looking for was moved, renamed or never pressed. The decks are still warm — head back to the main stage.</p>
+    <div class="err__actions">
+      <a class="btn btn--primary" href="https://syn460.github.io/dj-aahi-website/">BACK TO HOME</a>
+      <a class="btn btn--ghost" href="https://syn460.github.io/dj-aahi-website/#book">BOOK THE SET</a>
+    </div>
+    <span class="err__hud mono">DJ AAHI // KOLKATA, IN // 22.5726° N 88.3639° E</span>
+  </main>
+</body>
+</html>

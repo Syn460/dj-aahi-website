@@ -45,23 +45,27 @@ Option A — repository root (simplest):
 
 Option B — project page in a larger repo: push this folder as `docs/` and select `/docs` as the Pages source.
 
-> After the site is live on a custom domain, update the `og:image` / `twitter:image` meta tags in `index.html` to absolute URLs (e.g. `https://your-domain.com/assets/img/og-cover.jpg`) so social previews render reliably.
+> The canonical, Open Graph, Twitter, JSON-LD, `sitemap.xml`, `robots.txt` and `404.html` links currently point to `https://syn460.github.io/dj-aahi-website/`. If you connect a custom domain, update those URLs to the new domain.
 
 ## Folder structure
 
 ```text
 dj-aahi-website/
 ├── index.html              # All page content (single page)
+├── 404.html                # Branded 404 page (GitHub Pages serves it automatically)
 ├── favicon.ico
 ├── .nojekyll               # Tells GitHub Pages to serve files as-is
-├── robots.txt
+├── robots.txt              # Crawl rules + sitemap reference
+├── sitemap.xml
 ├── README.md
 ├── css/
 │   └── style.css           # Theme, layout, animations, responsive rules
 ├── js/
-│   └── main.js             # Nav, preloader, filters, lightbox, form, canvas particles
+│   └── main.js             # Nav, preloader, hero canvas, filters, lightbox, email guard, form, particles
 └── assets/
     ├── brand/              # Logo variants (webp), favicons
+    ├── data/
+    │   └── disposable-domains.json  # ~12,750 temp/disposable email domains (lazy-loaded)
     ├── fonts/              # Self-hosted woff2 (latin subset)
     └── img/                # Hero cutout, about/contact portraits, OG cover, press clip
         ├── gallery/        # 15 optimized photo frames
@@ -78,7 +82,7 @@ dj-aahi-website/
 6. **Club Circuit** — 15 cities, 65+ venues, campus gigs + status terminal.
 7. **Gallery** — filterable (All / Portraits / Live) masonry gallery with lightbox.
 8. **Flyer Archive** — masonry wall of 24 event posters with lightbox.
-9. **Booking** — contact form that opens the visitor's email app with a pre-filled enquiry, plus copy-email button and social links.
+9. **Booking** — contact form with temp/disposable email filtering + live email-domain (MX) verification, then opens the visitor's email app with a pre-filled enquiry; plus copy-email button and social links.
 10. **Footer** — quick links, socials, back to top.
 
 ## Things you may want to edit
@@ -93,10 +97,13 @@ dj-aahi-website/
 | Colors | `css/style.css` — `:root` custom properties (`--cyan`, `--pink`, `--violet`, `--gold`, `--bg`) |
 | OG / social preview image | Replace `assets/img/og-cover.jpg` (1200×630) |
 | Logo | Replace `assets/brand/logo-white.webp` (and gold if desired) |
+| Blocked temp-mail domains | `assets/data/disposable-domains.json` (one lowercase domain per JSON string); common providers are also hard-coded in `js/main.js` (`emailGuard` fallback list) |
+| 404 page links | `404.html` uses absolute `https://syn460.github.io/dj-aahi-website/` URLs — update these if you connect a custom domain |
 
 ## Notes
 
 - **Booking form** is fully static — it opens the visitor's default mail client with the enquiry pre-filled (`mailto:`). No data is sent to a server. To collect submissions server-side, connect a form backend (e.g. Formspree, Getform, Basin) and post to its endpoint instead.
+- **Email guard (temp-mail filter)**: the email field blocks ~12,750 known disposable/temp-mail domains (list lazy-loaded on first email focus; ~70 common providers included inline as fallback), matches parent domains too (`sub.mailinator.com`), and verifies the domain can actually receive mail by checking MX/A records through Cloudflare DNS-over-HTTPS. Network failures never block a real user. Because the form is client-side, this stops normal visitors and lazy bots — it is not a server-enforced wall. For hardened server-side validation, add a form backend and run the same domain list there. Domain list derived from `disposable-email-domains/disposable-email-domains` (CC0 1.0).
 - **Fonts**: Chakra Petch, Rajdhani, Share Tech Mono, Unbounded — all SIL Open Font License, self-hosted in `assets/fonts/`.
 - **Accessibility**: semantic landmarks, keyboard-operable lightbox (with focus return and Esc/arrow keys), skip link, visible focus styles, alt text, and `prefers-reduced-motion` support (hero canvas streaks, background particles, parallax and animations disabled).
 - **Performance**: images are compressed WebP with width/height attributes and lazy loading below the fold. The hero uses a single ~110 KB transparent WebP cutout, inline SVG art and a lightweight canvas — no video download.

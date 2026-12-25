@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://syn460.github.io/dj-aahi-website/sitemap.xml

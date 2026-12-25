@@ -40,6 +40,8 @@
     "name": "DJ Aahi",
     "alternateName": "Aahi Naskar",
     "jobTitle": "DJ",
+    "url": "https://syn460.github.io/dj-aahi-website/",
+    "image": "https://syn460.github.io/dj-aahi-website/assets/img/og-cover.jpg",
     "email": "mailto:aahinaskar@gmail.com",
     "address": {
       "@type": "PostalAddress",
@@ -775,8 +777,9 @@
             <label class="field"><span>Name</span>
               <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
             </label>
-            <label class="field"><span>Email</span>
-              <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required>
+            <label class="field" id="emailField"><span>Email</span>
+              <input type="email" name="email" id="emailInput" autocomplete="email" inputmode="email" placeholder="you@email.com" spellcheck="false" aria-describedby="emailError formHint" required>
+              <em class="field__error" id="emailError" role="alert" aria-live="assertive"></em>
             </label>
           </div>
 
@@ -810,8 +813,8 @@
             <textarea name="message" rows="4" placeholder="Crowd size, vibe, timings, genres you want on the night..." required></textarea>
           </label>
 
-          <button class="btn btn--primary btn--full" type="submit">SEND BOOKING ENQUIRY <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p class="form__hint mono">[ Opens your email app with the brief pre-filled — or write directly to aahinaskar@gmail.com ]</p>
+          <button class="btn btn--primary btn--full" id="bookSubmit" type="submit">SEND BOOKING ENQUIRY <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form__hint mono" id="formHint">[ Temp / disposable emails are filtered out · Opens your email app with the brief pre-filled — or write directly to aahinaskar@gmail.com ]</p>
           <p class="form__status mono" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>

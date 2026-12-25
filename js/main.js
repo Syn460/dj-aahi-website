@@ -380,54 +380,258 @@
   })();
 
   /* ------------------------------------------------------------------------
-     Booking form → pre-filled mailto
+     Email guard — blocks temp / disposable mailboxes, checks MX via DNS-over-HTTPS
+     ------------------------------------------------------------------------ */
+  var emailGuard = (function () {
+    // Small built-in fallback list: works before the full list loads, offline, or on file://.
+    var CORE = [
+      'mailinator.com', 'mailinator.net', 'mailinator2.com', '10minutemail.com', '10minutemail.net',
+      '20minutemail.com', 'temp-mail.org', 'temp-mail.io', 'tempmail.com', 'tempmail.net', 'tempmail.org',
+      'tempmail.plus', 'temp-mail.plus', 'tempmailo.com', 'tempmail.de', 'tempmailit.net', 'tempr.email',
+      'tempmailaddress.com', 'tmpmail.org', 'tmpmail.net', 'tmpeml.com', 'throwawaymail.com', 'throwaway.email',
+      'yopmail.com', 'yopmail.fr', 'yopmail.net', 'yopmail.org', 'guerrillamail.com', 'guerrillamail.biz',
+      'guerrillamail.de', 'guerrillamail.info', 'guerrillamail.net', 'guerrillamail.org', 'sharklasers.com',
+      'grr.la', 'mail.tm', 'maildrop.cc', 'getnada.com', 'nada.email', 'dispostable.com', 'mohmal.com',
+      'minuteinbox.com', 'mailnesia.com', 'mailcatch.com', 'trashmail.com', 'trashmail.de', 'trashmail.net',
+      'trashmail.org', 'trashmail.me', 'fakeinbox.com', 'emailondeck.com', 'burnermail.io', 'tempail.com',
+      'moakt.com', 'emailfake.com', 'generator.email', 'spam4.me', '33mail.com', 'mailnull.com',
+      'tempmailbox.net', 'tempmailnow.net', 'disposablemail.com', 'luxusmail.org', 'mail-temp.com',
+      'temporarymail.com', 'tempinbox.com', 'fakemail.net', 'mailmetrash.com', 'discard.email', 'jetable.org',
+      'meltmail.com', 'getairmail.com', 'airmail.cc', 'smailpro.com', '10mail.org', '1secmail.com',
+      '1secmail.net', '1secmail.org', 'tempmail.altmails.com', 'spamgourmet.com', 'mail-temp.com'
+    ];
+    var coreSet = {};
+    for (var i = 0; i < CORE.length; i++) coreSet[CORE[i]] = 1;
+
+    var fullSet = null;
+    var loadPromise = null;
+    var LIST_URL = 'assets/data/disposable-domains.json';
+
+    function toSet(list) {
+      var s = {};
+      for (var i = 0; i < list.length; i++) {
+        var d = String(list[i] || '').trim().toLowerCase();
+        if (d) s[d] = 1;
+      }
+      return s;
+    }
+
+    function load() {
+      if (loadPromise) return loadPromise;
+      if (typeof fetch !== 'function') { loadPromise = Promise.resolve(); return loadPromise; }
+      loadPromise = fetch(LIST_URL, { cache: 'force-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (list) {
+          if (Array.isArray(list) && list.length) fullSet = toSet(list);
+        })
+        .catch(function () { /* keep using the built-in fallback list */ });
+      return loadPromise;
+    }
+
+    function domainOf(email) {
+      var value = String(email || '');
+      var at = value.lastIndexOf('@');
+      if (at < 1) return '';
+      return value.slice(at + 1).trim().toLowerCase().replace(/\.+$/, '');
+    }
+
+    function isDisposableDomain(domain) {
+      if (!domain) return false;
+      var parts = domain.split('.');
+      for (var i = 0; i < parts.length - 1; i++) {
+        var candidate = parts.slice(i).join('.');
+        if (coreSet[candidate] || (fullSet && fullSet[candidate])) return true;
+      }
+      return false;
+    }
+
+    // Ask Cloudflare DNS-over-HTTPS whether the domain actually accepts mail.
+    // Network errors are treated as inconclusive so offline users are never blocked.
+    function checkDomainMail(domain) {
+      return new Promise(function (resolve) {
+        if (typeof fetch !== 'function') { resolve({ ok: true, inconclusive: true }); return; }
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        var settled = false;
+        var timer = setTimeout(function () {
+          if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+          finish({ ok: true, inconclusive: true });
+        }, 5000);
+
+        function finish(res) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(res);
+        }
+
+        function query(type) {
+          var url = 'https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(domain) + '&type=' + type;
+          return fetch(url, {
+            headers: { accept: 'application/dns-json' },
+            signal: ctrl ? ctrl.signal : undefined
+          }).then(function (r) {
+            if (!r.ok) throw new Error('dns ' + r.status);
+            return r.json();
+          });
+        }
+
+        query('MX').then(function (mx) {
+          var answers = (mx && mx.Answer) || [];
+          var hasMx = answers.some(function (a) {
+            // type 15 = MX; a null MX ("." / "0 .") means the domain explicitly refuses mail
+            return a.type === 15 && a.data && String(a.data).trim() !== '.' && String(a.data).trim() !== '0 .';
+          });
+          if (hasMx) { finish({ ok: true, inconclusive: false }); return; }
+          return query('A').then(function (a) {
+            var aAns = (a && a.Answer) || [];
+            var hasA = aAns.some(function (x) { return x.type === 1; });
+            finish({ ok: hasA, inconclusive: false });
+          });
+        }).catch(function () { finish({ ok: true, inconclusive: true }); });
+      });
+    }
+
+    var EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+
+    function validate(email) {
+      var value = String(email || '').trim();
+      if (!value) return Promise.resolve({ ok: false, message: 'Enter your email address.' });
+      if (!EMAIL_RE.test(value)) return Promise.resolve({ ok: false, message: 'Enter a valid email like name@domain.com.' });
+      var domain = domainOf(value);
+      if (!domain || domain.indexOf('.') === -1) return Promise.resolve({ ok: false, message: 'Enter a valid email like name@domain.com.' });
+
+      // Instant reject for common temp-mail providers (no network wait)
+      if (isDisposableDomain(domain)) {
+        return Promise.resolve({
+          ok: false,
+          message: 'Temp-mail / disposable email blocked. Use a permanent address (Gmail, Outlook, work or college mail).'
+        });
+      }
+
+      return load().then(function () {
+        if (isDisposableDomain(domain)) {
+          return {
+            ok: false,
+            message: 'Temp-mail / disposable email blocked. Use a permanent address (Gmail, Outlook, work or college mail).'
+          };
+        }
+        return checkDomainMail(domain).then(function (res) {
+          if (!res.ok) return { ok: false, message: 'This domain cannot receive email. Check the address or use another inbox.' };
+          return { ok: true, message: res.inconclusive ? 'Email accepted.' : 'Email verified — domain accepts mail.' };
+        });
+      });
+    }
+
+    return { load: load, validate: validate, isDisposable: isDisposableDomain };
+  })();
+
+  /* ------------------------------------------------------------------------
+     Booking form → validated, pre-filled mailto
      ------------------------------------------------------------------------ */
   (function initBookingForm() {
     var form = $('#bookingForm');
     var status = $('#formStatus');
+    var submitBtn = $('#bookSubmit');
+    var emailField = $('#emailField');
+    var emailInput = $('#emailInput');
+    var emailError = $('#emailError');
     if (!form) return;
+
+    var busy = false;
+    var submitHTML = submitBtn ? submitBtn.innerHTML : '';
+
+    function paintEmail(state, message) {
+      if (!emailField || !emailInput || !emailError) return;
+      emailField.classList.toggle('is-invalid', state === 'error');
+      emailField.classList.toggle('is-valid', state === 'ok');
+      emailError.textContent = message || '';
+      emailError.classList.toggle('is-visible', !!message);
+      emailError.classList.toggle('is-ok', state === 'ok');
+      if (state === 'error') emailInput.setAttribute('aria-invalid', 'true');
+      else emailInput.removeAttribute('aria-invalid');
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener('focus', function () { emailGuard.load(); });
+
+      emailInput.addEventListener('input', function () {
+        if (emailField && (emailField.classList.contains('is-invalid') || emailField.classList.contains('is-valid'))) {
+          paintEmail('', '');
+        }
+        if (status && status.textContent) status.textContent = '';
+      });
+
+      emailInput.addEventListener('blur', function () {
+        var value = emailInput.value.trim();
+        if (!value) { paintEmail('', ''); return; }
+        emailGuard.validate(value).then(function (res) {
+          if (emailInput.value.trim() !== value) return; // changed while checking
+          paintEmail(res.ok ? 'ok' : 'error', res.message);
+        });
+      });
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (busy) return;
       if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
 
       var data = new FormData(form);
       var val = function (k) { return String(data.get(k) || '').trim(); };
-
-      var name = val('name');
       var email = val('email');
-      var type = val('type');
-      var city = val('city');
-      var date = val('date');
-      var venue = val('venue');
-      var brief = val('message');
 
-      var subject = 'Booking Enquiry — ' + (type || 'Event') + ' — ' + city;
-      var lines = [
-        'Hi Aahi,',
-        '',
-        'I would like to enquire about a booking.',
-        '',
-        'Name: ' + name,
-        'Email: ' + email,
-        'Event type: ' + type,
-        'City: ' + city,
-        'Event date: ' + (date || 'To be decided'),
-        'Venue / event: ' + (venue || 'To be decided'),
-        '',
-        'The brief:',
-        brief,
-        '',
-        'Thanks,',
-        name
-      ];
+      busy = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'CHECKING EMAIL…'; }
+      if (status) status.textContent = '> Verifying email…';
 
-      var mailto = 'mailto:aahinaskar@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
-      window.location.href = mailto;
+      emailGuard.validate(email).then(function (res) {
+        busy = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitHTML; }
+        paintEmail(res.ok ? 'ok' : 'error', res.message);
 
-      if (status) {
-        status.textContent = '> Opening your email app with the brief pre-filled… If nothing opens, email aahinaskar@gmail.com directly.';
-      }
+        if (!res.ok) {
+          if (emailInput) emailInput.focus();
+          if (status) status.textContent = '> Enquiry blocked — no email app was opened. ' + res.message;
+          return;
+        }
+
+        var name = val('name');
+        var type = val('type');
+        var city = val('city');
+        var date = val('date');
+        var venue = val('venue');
+        var brief = val('message');
+
+        var subject = 'Booking Enquiry — ' + (type || 'Event') + ' — ' + city;
+        var lines = [
+          'Hi Aahi,',
+          '',
+          'I would like to enquire about a booking.',
+          '',
+          'Name: ' + name,
+          'Email: ' + email,
+          'Event type: ' + type,
+          'City: ' + city,
+          'Event date: ' + (date || 'To be decided'),
+          'Venue / event: ' + (venue || 'To be decided'),
+          '',
+          'The brief:',
+          brief,
+          '',
+          'Thanks,',
+          name
+        ];
+
+        var mailto = 'mailto:aahinaskar@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
+        window.location.href = mailto;
+
+        if (status) {
+          status.textContent = '> Email verified. Opening your email app with the brief pre-filled… If nothing opens, email aahinaskar@gmail.com directly.';
+        }
+      });
     });
   })();
 
