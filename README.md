@@ -1,0 +1,107 @@
+# DJ AAHI — Official Website
+
+Cyberpunk-themed profile website for **DJ Aahi (Aahi Naskar)** — Kolkata-based DJ blending Bollywood bootlegs, bigroom, electro house and deep house.
+
+Static HTML/CSS/JS. No build step, no frameworks, no external CDN dependencies. Everything (fonts, images, video) is self-hosted inside this folder, so it works offline and deploys directly to GitHub Pages.
+
+**Live site:** https://syn460.github.io/dj-aahi-website/
+
+**GitHub repository:** https://github.com/Syn460/dj-aahi-website
+
+## Preview locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+# Python 3
+python -m http.server 5500
+
+# or Node
+npx serve .
+```
+
+Then visit `http://localhost:5500`.
+
+## Deploy to GitHub Pages
+
+Option A — repository root (simplest):
+
+1. Create a new repository on GitHub, e.g. `dj-aahi-website`.
+2. Push the **contents of this folder** to the `main` branch:
+
+   ```bash
+   cd dj-aahi-website
+   git init
+   git add .
+   git commit -m "Initial commit: DJ AAHI cyberpunk website"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/dj-aahi-website.git
+   git push -u origin main
+   ```
+
+3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+4. Your site goes live at `https://<your-username>.github.io/dj-aahi-website/`.
+5. Optional: add a custom domain under **Settings → Pages → Custom domain**. If you use `www.aahindia.com`, create a `CNAME` file in this folder containing `www.aahindia.com`.
+
+Option B — project page in a larger repo: push this folder as `docs/` and select `/docs` as the Pages source.
+
+> After the site is live on a custom domain, update the `og:image` / `twitter:image` meta tags in `index.html` to absolute URLs (e.g. `https://your-domain.com/assets/img/og-cover.jpg`) so social previews render reliably.
+
+## Folder structure
+
+```text
+dj-aahi-website/
+├── index.html              # All page content (single page)
+├── favicon.ico
+├── .nojekyll               # Tells GitHub Pages to serve files as-is
+├── robots.txt
+├── README.md
+├── css/
+│   └── style.css           # Theme, layout, animations, responsive rules
+├── js/
+│   └── main.js             # Nav, preloader, filters, lightbox, form, canvas particles
+└── assets/
+    ├── brand/              # Logo variants (webp), favicons
+    ├── fonts/              # Self-hosted woff2 (latin subset)
+    ├── img/                # Hero/about/contact portraits, OG cover, video poster
+    │   ├── gallery/        # 15 optimized photo frames
+    │   └── flyers/         # 24 optimized event flyer posters
+    └── video/
+        └── hero-loop.mp4   # ~1.3 MB muted hero background loop (watermark removed)
+```
+
+## Sections
+
+1. **Hero** — glitch `DJ AAHI` title, portrait card, logo-ring video loop, HUD badges.
+2. **Stats** — 32+ hours non-stop, 65+ venues, 15 cities, 4 genres (animated counters).
+3. **Identity** — bio, quick facts, studio portraits.
+4. **Sound** — Bollywood Bootleg, Bigroom, Electro House, Deep House cards.
+5. **World Record** — 32+ hour KIDF set with 1,600+ classical dancers, The Telegraph feature.
+6. **Club Circuit** — 15 cities, 65+ venues, campus gigs + status terminal.
+7. **Gallery** — filterable (All / Portraits / Live) masonry gallery with lightbox.
+8. **Flyer Archive** — masonry wall of 24 event posters with lightbox.
+9. **Booking** — contact form that opens the visitor's email app with a pre-filled enquiry, plus copy-email button and social links.
+10. **Footer** — quick links, socials, back to top.
+
+## Things you may want to edit
+
+| What | Where |
+| --- | --- |
+| Social links (Instagram, Facebook, YouTube, email) | `index.html` — search for `instagram.com`, `facebook.com`, `youtube.com`, `aahinaskar@gmail.com`; also in the JSON-LD block in `<head>` |
+| Booking email | `index.html` (`#copyEmail` `data-email`, `mailto:` links) and `js/main.js` (`initBookingForm`) |
+| Stats / counters | `index.html` `.stat` blocks: `data-count` plus adjacent label |
+| Gallery images | Add files to `assets/img/gallery/`, then add a `<button class="gallery__item">` in `#galleryGrid` (copy an existing one; set `data-cat="portraits"` or `"live"`) |
+| Flyers | Add files to `assets/img/flyers/`, then add a `<button class="flyer">` in `#flyersGrid` (copy an existing one) |
+| Colors | `css/style.css` — `:root` custom properties (`--cyan`, `--pink`, `--violet`, `--gold`, `--bg`) |
+| OG / social preview image | Replace `assets/img/og-cover.jpg` (1200×630) |
+| Logo | Replace `assets/brand/logo-white.webp` (and gold if desired) |
+
+## Notes
+
+- **Booking form** is fully static — it opens the visitor's default mail client with the enquiry pre-filled (`mailto:`). No data is sent to a server. To collect submissions server-side, connect a form backend (e.g. Formspree, Getform, Basin) and post to its endpoint instead.
+- **Fonts**: Chakra Petch, Rajdhani, Share Tech Mono, Unbounded — all SIL Open Font License, self-hosted in `assets/fonts/`.
+- **Accessibility**: semantic landmarks, keyboard-operable lightbox (with focus return and Esc/arrow keys), skip link, visible focus styles, alt text, and `prefers-reduced-motion` support (video/particles/animations disabled, poster shown instead).
+- **Performance**: images are compressed WebP with width/height attributes and lazy loading below the fold; the hero video is ~1.3 MB and does not download under reduced-motion or data-saver settings.
+- **Source material**: original high-resolution photos, videos, logos and the DJ AAHI profile PDF remain in the parent folder and are intentionally **not** included in this site folder (GitHub rejects files over 100 MB and the raw videos are 200–340 MB each).
+
+© DJ AAHI. All rights reserved.
