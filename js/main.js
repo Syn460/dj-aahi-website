@@ -126,14 +126,22 @@
       var id = link.getAttribute('href');
       if (id && id.charAt(0) === '#') map[id.slice(1)] = link;
     });
+    // Sections without their own nav link clear the highlight instead of leaving an old one lit.
+    ['engagements', 'faq', 'book'].forEach(function (id) { map[id] = null; });
 
     if ('IntersectionObserver' in window && links.length) {
       var spy = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          links.forEach(function (l) { l.classList.remove('is-active'); });
+          links.forEach(function (l) {
+            l.classList.remove('is-active');
+            l.removeAttribute('aria-current');
+          });
           var active = map[entry.target.id];
-          if (active) active.classList.add('is-active');
+          if (active) {
+            active.classList.add('is-active');
+            active.setAttribute('aria-current', 'true');
+          }
         });
       }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
 
@@ -148,13 +156,30 @@
      Ticker — duplicate the group for a seamless loop
      ------------------------------------------------------------------------ */
   (function initTicker() {
-    var track = $('#tickerTrack');
-    if (!track) return;
-    var group = $('.ticker__group', track);
-    if (!group) return;
-    var clone = group.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
+    $$('.ticker__track').forEach(function (track) {
+      var group = $('.ticker__group', track);
+      if (!group) return;
+      var clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+  })();
+
+  /* ------------------------------------------------------------------------
+     FAQ — single-open accordion (works without the native details[name] support)
+     ------------------------------------------------------------------------ */
+  (function initFaq() {
+    var list = $('.faq__list');
+    if (!list) return;
+    var items = $$('details.qa', list);
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) {
+          if (other !== item && other.open) other.open = false;
+        });
+      });
+    });
   })();
 
   /* ------------------------------------------------------------------------

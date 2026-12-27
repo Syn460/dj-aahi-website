@@ -13,6 +13,8 @@
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://syn460.github.io/dj-aahi-website/">
+  <meta property="og:site_name" content="DJ AAHI">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="DJ AAHI — Kolkata-Based DJ">
   <meta property="og:description" content="Bollywood bootlegs. Bigroom drops. Electro & deep house after-hours. 32+ hour world record set.">
   <meta property="og:image" content="https://syn460.github.io/dj-aahi-website/assets/img/og-cover.jpg">
@@ -26,7 +28,9 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
 
+  <link rel="preload" href="assets/img/hero-aahi-cutout.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/rajdhani-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,6 +61,62 @@
     "knowsAbout": ["Bollywood Bootleg", "Bigroom", "Electro House", "Deep House"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What events does DJ Aahi play?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Club nights, college fests, festival stages, corporate events, private parties and weddings across Kolkata and the rest of India. Sets are open format: Bollywood bootlegs, bigroom, electro house and deep house, blended live for the room."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does she travel outside Kolkata?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The circuit so far covers 15 cities and 65+ venues, including Guwahati, Hyderabad, Ranchi, Jamshedpur, Bhubaneswar, Siliguri, Raipur, Rourkela, Lucknow, Jabalpur, Agartala and Coochbehar. Travel and stay are worked out per booking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do you need to quote a booking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Date, city, venue or event name, set length and expected crowd size. Add any sound restrictions or must-play genres in the brief — the booking form packages all of it into one email."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can she play a specific genre or language night?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bollywood-led nights are the signature, with bigroom, electro house and deep house on tap. Send a short must-play or no-go list with the enquiry and the set is built around it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What sound gear is required?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The standard rider is two CDJs, a club mixer, a booth monitor and an XLR feed to the house PA. House gear is fine — confirm the model in advance and a short soundcheck is scheduled 30-45 minutes before doors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the booking form work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The form checks your email (temporary or disposable inboxes are blocked and the domain is verified to receive mail), then opens your email app with the enquiry pre-filled and addressed to aahinaskar@gmail.com. Nothing is stored on this website."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -71,6 +131,7 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6.5 10.5L12 16l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -326,6 +387,39 @@
           <span>College Fests</span><i>✦</i>
           <span>Festivals</span><i>✦</i>
           <span>World Record Holder</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- venues marquee -->
+    <div class="ticker ticker--venues" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack2">
+        <div class="ticker__group ticker__group--venues">
+          <span class="ticker__label">VENUES ON FILE</span><i>◆</i>
+          <span>PUB 97</span><i>◆</i>
+          <span>Jannat Club</span><i>◆</i>
+          <span>The Ritz</span><i>◆</i>
+          <span>The Meridian</span><i>◆</i>
+          <span>Beer Republic</span><i>◆</i>
+          <span>Canteen</span><i>◆</i>
+          <span>Loop</span><i>◆</i>
+          <span>Destination 16</span><i>◆</i>
+          <span>Levels</span><i>◆</i>
+          <span>Makati</span><i>◆</i>
+          <span>Wafira</span><i>◆</i>
+          <span>Klubb 10</span><i>◆</i>
+          <span>Havana</span><i>◆</i>
+          <span>XS Super Club</span><i>◆</i>
+          <span>High 5</span><i>◆</i>
+          <span>Moontown</span><i>◆</i>
+          <span>The Lord and Barons</span><i>◆</i>
+          <span>Traffic Gastropub</span><i>◆</i>
+          <span>One Bottle Down</span><i>◆</i>
+          <span>Brew Master</span><i>◆</i>
+          <span>Polo Floatel</span><i>◆</i>
+          <span>Galaxy</span><i>◆</i>
+          <span>Sip &amp; Savour</span><i>◆</i>
+          <span>Red Rose</span><i>◆</i>
         </div>
       </div>
     </div>
@@ -747,11 +841,114 @@
       </div>
     </section>
 
+    <!-- ============================== ENGAGEMENTS ============================== -->
+    <section class="section engage" id="engagements" aria-labelledby="engageTitle">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono" data-reveal>// 07 — ENGAGEMENTS</span>
+          <h2 class="section__title" id="engageTitle" data-reveal>BUILT FOR<br><span class="outline">THE ROOM YOU HAVE</span></h2>
+          <p class="section__lead" data-reveal>Club night, campus fest, festival stage or a private party — pick the format, check the rider, send the date.</p>
+        </header>
+
+        <div class="engage__grid">
+          <div class="formats">
+            <article class="format format--pink" data-reveal>
+              <div class="format__top mono"><span>FMT_01 // CLUB</span><span>120–180 MIN</span></div>
+              <h3>Club Night</h3>
+              <p>Peak-hour or closing set shaped around your room. Bollywood bootlegs slide into bigroom and house — the floor stays loud.</p>
+              <ul>
+                <li>2–3 hour headline or closing set</li>
+                <li>Open format built from your crowd</li>
+                <li>Slots into resident DJ line-ups</li>
+              </ul>
+            </article>
+
+            <article class="format format--cyan" data-reveal style="--reveal-delay:80ms">
+              <div class="format__top mono"><span>FMT_02 // CAMPUS</span><span>60–90 MIN</span></div>
+              <h3>College Fest</h3>
+              <p>High-energy sets for campus stages and pro-shows: familiar hooks, big drops and zero dead air between them.</p>
+              <ul>
+                <li>60–90 minute festival set</li>
+                <li>Crowd-facing, MC-friendly</li>
+                <li>Played 8+ campuses across India</li>
+              </ul>
+            </article>
+
+            <article class="format format--violet" data-reveal style="--reveal-delay:160ms">
+              <div class="format__top mono"><span>FMT_03 // STAGE</span><span>45–75 MIN</span></div>
+              <h3>Festival / Main Stage</h3>
+              <p>Bigroom and electro built for big rigs and bigger crowds — from a DJ who has held a stage for 32 hours straight.</p>
+              <ul>
+                <li>45–75 minute main-stage set</li>
+                <li>Festival-tested bigroom drops</li>
+                <li>Fits multi-artist line-ups</li>
+              </ul>
+            </article>
+
+            <article class="format format--gold" data-reveal style="--reveal-delay:240ms">
+              <div class="format__top mono"><span>FMT_04 // PRIVATE</span><span>2–4+ HRS</span></div>
+              <h3>Private &amp; Weddings</h3>
+              <p>Sangeet, reception or private party: a Bollywood-led open format that keeps every generation on the floor.</p>
+              <ul>
+                <li>2–4+ hours, planned with you</li>
+                <li>Family-first Bollywood + house blend</li>
+                <li>Must-play list welcome</li>
+              </ul>
+            </article>
+          </div>
+
+          <aside class="rider" data-reveal style="--reveal-delay:140ms" aria-labelledby="riderTitle">
+            <div class="rider__head mono"><span id="riderTitle">TECH RIDER // STANDARD</span><span>v1.0</span></div>
+            <ul class="rider__list">
+              <li><b>01</b><span><strong>Players</strong>2× Pioneer CDJ-3000 / CDJ-2000NXS2 or equivalent</span></li>
+              <li><b>02</b><span><strong>Mixer</strong>1× Pioneer DJM-900NXS2 / DJM-V10 or equivalent</span></li>
+              <li><b>03</b><span><strong>Monitoring</strong>1× booth monitor speaker</span></li>
+              <li><b>04</b><span><strong>Output</strong>2× XLR (L/R) master into house PA</span></li>
+              <li><b>05</b><span><strong>Power</strong>1× dedicated 16A socket at the booth</span></li>
+              <li><b>06</b><span><strong>Backup</strong>Artist carries USB drives + rekordbox exports</span></li>
+              <li><b>07</b><span><strong>Soundcheck</strong>30–45 minutes before doors</span></li>
+            </ul>
+            <p class="rider__note mono">House gear is fine — just confirm the model in advance. Final rider is shared in writing with every confirmed booking.</p>
+          </aside>
+        </div>
+
+        <div class="faq" id="faq">
+          <h3 class="faq__title" data-reveal><span>// FAQ</span>Questions<br>organisers ask<small>Everything promoters usually check before locking a date.</small></h3>
+          <div class="faq__list" data-reveal>
+            <details class="qa" name="djaahi-faq">
+              <summary>What events does DJ Aahi play?</summary>
+              <div class="qa__a"><p>Club nights, college fests, festival stages, corporate events, private parties and weddings — across Kolkata and the rest of India. Sets are open format: Bollywood bootlegs, bigroom, electro house and deep house, blended live for the room.</p></div>
+            </details>
+            <details class="qa" name="djaahi-faq">
+              <summary>Does she travel outside Kolkata?</summary>
+              <div class="qa__a"><p>Yes. The circuit so far covers 15 cities and 65+ venues — including Guwahati, Hyderabad, Ranchi, Jamshedpur, Bhubaneswar, Siliguri, Raipur, Rourkela, Lucknow, Jabalpur, Agartala and Coochbehar. Travel and stay are worked out per booking.</p></div>
+            </details>
+            <details class="qa" name="djaahi-faq">
+              <summary>What do you need to quote a booking?</summary>
+              <div class="qa__a"><p>Date, city, venue or event name, set length and expected crowd size. Add any sound restrictions or must-play genres in the brief — the booking form packages all of it into one email.</p></div>
+            </details>
+            <details class="qa" name="djaahi-faq">
+              <summary>Can she play a specific genre or language night?</summary>
+              <div class="qa__a"><p>Bollywood-led nights are the signature, with bigroom, electro house and deep house on tap. Send a short must-play or no-go list with the enquiry and the set is built around it.</p></div>
+            </details>
+            <details class="qa" name="djaahi-faq">
+              <summary>What sound gear is required?</summary>
+              <div class="qa__a"><p>The standard rider is two CDJs, a club mixer, a booth monitor and an XLR feed to the house PA (full list above). House gear is fine — confirm the model in advance and a short soundcheck is scheduled 30–45 minutes before doors.</p></div>
+            </details>
+            <details class="qa" name="djaahi-faq">
+              <summary>How does the booking form work?</summary>
+              <div class="qa__a"><p>The form checks your email (temporary / disposable inboxes are blocked, and the domain is verified to receive mail), then opens your email app with the enquiry pre-filled and addressed to <a href="mailto:aahinaskar@gmail.com">aahinaskar@gmail.com</a>. Nothing is stored on this website — if your mail app does not open, copy the address and send the brief directly.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== BOOKING ============================== -->
     <section class="section book" id="book" aria-labelledby="bookTitle">
       <div class="container book__inner">
         <div class="book__intro" data-reveal>
-          <span class="section__index mono">// 07 — BOOKING</span>
+          <span class="section__index mono">// 08 — BOOKING</span>
           <h2 class="section__title" id="bookTitle">READY TO<br><span class="neon">TURN IT UP?</span></h2>
           <p class="lead">Club nights, college fests, festivals or private parties — send the date, city and vibe. For bookings and collaborations, reach out directly.</p>
 
@@ -766,6 +963,13 @@
             <li><a class="social social--yt" href="https://youtube.com/@djaahi?si=t-C_TlDKstH7Kjf0" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-yt"/></svg>YOUTUBE</a></li>
             <li><a class="social" href="mailto:aahinaskar@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>EMAIL</a></li>
           </ul>
+
+          <div class="book__kit">
+            <a class="btn btn--ghost btn--small" href="assets/docs/dj-aahi-press-kit.pdf" download="DJ-AAHI-Press-Kit.pdf">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> DOWNLOAD PRESS KIT <em>PDF</em>
+            </a>
+            <span class="book__kit-note mono">Bio · Stats · Rider · Circuit · Contacts</span>
+          </div>
 
           <figure class="book__photo">
             <img src="assets/img/contact-aahi.webp" alt="DJ Aahi in a maroon off-shoulder dress holding headphones on her shoulder" width="760" height="950" loading="lazy" decoding="async">
@@ -835,6 +1039,9 @@
         <li><a href="#circuit">Circuit</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#flyers">Flyers</a></li>
+        <li><a href="#engagements">Engagements</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="assets/docs/dj-aahi-press-kit.pdf" download="DJ-AAHI-Press-Kit.pdf">Press Kit (PDF)</a></li>
         <li><a href="#book">Book</a></li>
       </ul>
 

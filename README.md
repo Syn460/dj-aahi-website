@@ -52,7 +52,9 @@ Option B — project page in a larger repo: push this folder as `docs/` and sele
 ```text
 dj-aahi-website/
 ├── index.html              # All page content (single page)
+├── press-kit.html          # Printable 2-page press kit (source of the PDF)
 ├── 404.html                # Branded 404 page (GitHub Pages serves it automatically)
+├── manifest.webmanifest    # App manifest (name, icons, theme colour)
 ├── favicon.ico
 ├── .nojekyll               # Tells GitHub Pages to serve files as-is
 ├── robots.txt              # Crawl rules + sitemap reference
@@ -61,29 +63,34 @@ dj-aahi-website/
 ├── css/
 │   └── style.css           # Theme, layout, animations, responsive rules
 ├── js/
-│   └── main.js             # Nav, preloader, hero canvas, filters, lightbox, email guard, form, particles
+│   └── main.js             # Nav, preloader, hero canvas, tickers, FAQ, filters, lightbox, email guard, form, particles
 └── assets/
     ├── brand/              # Logo variants (webp), favicons
     ├── data/
     │   └── disposable-domains.json  # ~12,750 temp/disposable email domains (lazy-loaded)
+    ├── docs/
+    │   └── dj-aahi-press-kit.pdf    # 2-page downloadable press kit (~850 KB)
     ├── fonts/              # Self-hosted woff2 (latin subset)
-    └── img/                # Hero cutout, about/contact portraits, OG cover, press clip
+    └── img/                # Hero cutout, about/contact portraits, OG cover, press clip, website QR
         ├── gallery/        # 15 optimized photo frames
-        └── flyers/         # 24 optimized event flyer posters
+        ├── flyers/         # 24 optimized event flyer posters
+        └── kit/            # Print JPEGs used only by press-kit.html (composed art, photo, flyer thumbs)
 ```
 
 ## Sections
 
 1. **Hero** — Valorant × cyberpunk "agent dossier": cutout portrait on an angular crimson backplate with rotating radar rings, field-intel bars (32+ hrs, 65+ venues, 15 cities), speed-line SVG background art, diagonal ember-streak canvas, subtle pointer parallax, glitch `DJ AAHI` title and organizer-focused proof strip.
-2. **Stats** — 32+ hours non-stop, 65+ venues, 15 cities, 4 genres (animated counters).
-3. **Identity** — bio, quick facts, studio portraits.
-4. **Sound** — Bollywood Bootleg, Bigroom, Electro House, Deep House cards.
-5. **World Record** — 32+ hour KIDF set with 1,600+ classical dancers, The Telegraph feature.
-6. **Club Circuit** — 15 cities, 65+ venues, campus gigs + status terminal.
-7. **Gallery** — filterable (All / Portraits / Live) masonry gallery with lightbox.
-8. **Flyer Archive** — masonry wall of 24 event posters with lightbox.
-9. **Booking** — contact form with temp/disposable email filtering + live email-domain (MX) verification, then opens the visitor's email app with a pre-filled enquiry; plus copy-email button and social links.
-10. **Footer** — quick links, socials, back to top.
+2. **Tickers** — genre marquee + reverse-scrolling "venues on file" marquee.
+3. **Stats** — 32+ hours non-stop, 65+ venues, 15 cities, 4 genres (animated counters).
+4. **Identity** — bio, quick facts, studio portraits.
+5. **Sound** — Bollywood Bootleg, Bigroom, Electro House, Deep House cards.
+6. **World Record** — 32+ hour KIDF set with 1,600+ classical dancers, The Telegraph feature.
+7. **Club Circuit** — 15 cities, 65+ venues, campus gigs + status terminal.
+8. **Gallery** — filterable (All / Portraits / Live) masonry gallery with lightbox.
+9. **Flyer Archive** — masonry wall of 24 event posters with lightbox.
+10. **Engagements** — four bookable set formats (Club Night, College Fest, Festival / Main Stage, Private & Weddings), standard tech rider, and an organizer FAQ accordion (single-open, FAQPage structured data).
+11. **Booking** — contact form with temp/disposable email filtering + live email-domain (MX) verification, then opens the visitor's email app with a pre-filled enquiry; copy-email button, social links and the press-kit download.
+12. **Footer** — quick links (incl. Engagements, FAQ, Press Kit PDF), socials, back to top.
 
 ## Things you may want to edit
 
@@ -99,6 +106,9 @@ dj-aahi-website/
 | Logo | Replace `assets/brand/logo-white.webp` (and gold if desired) |
 | Blocked temp-mail domains | `assets/data/disposable-domains.json` (one lowercase domain per JSON string); common providers are also hard-coded in `js/main.js` (`emailGuard` fallback list) |
 | 404 page links | `404.html` uses absolute `https://syn460.github.io/dj-aahi-website/` URLs — update these if you connect a custom domain |
+| Set formats, tech rider, FAQ answers | `index.html` — `#engagements` section. FAQ answers are duplicated in the `FAQPage` JSON-LD in `<head>` — keep both in sync |
+| Press kit PDF | Edit `press-kit.html`, then re-export: open it via a local server and print to PDF (A4, background graphics on, margins none), or run headless Chrome: `chrome --headless --print-to-pdf=assets/docs/dj-aahi-press-kit.pdf --no-pdf-header-footer http://localhost:5500/press-kit.html` |
+| Website QR code (press kit) | Regenerate `assets/img/qr-website.png` if the domain changes |
 
 ## Notes
 
